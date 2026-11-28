@@ -12,9 +12,9 @@
 
 | 文件 | 适用 | 说明 |
 |---|---|---|
-| `Diamond Minecraft Launcher.exe` | Windows x64 | 单文件，双击即用，不依赖已装 Java |
+| `Diamond-Minecraft-Launcher-1.0.0.exe` | Windows x64 | 单文件，双击即用，不依赖已装 Java |
 | `Diamond-Minecraft-Launcher-1.0.0.jar` | Windows / Linux / macOS | 需本机 Java 17+，`java -jar` 启动 |
-| `Diamond Minecraft Launcher v1.0.0 (Windows x64).zip` | Windows x64 | 便携版，自带裁剪过的 JRE 21，解压即用 |
+| `Diamond-Minecraft-Launcher-1.0.0-windows-x64.zip` | Windows x64 | 便携版，自带裁剪过的 JRE 21，解压即用 |
 
 exe 没有代码签名，Windows 可能提示「未知发布者」，点「仍要运行」即可。
 
