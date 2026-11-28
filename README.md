@@ -84,7 +84,8 @@ src/main/java/com/mcnewx/    主代码
 src/main/resources/icons/    图标与背景图
 tools/                       开发期验证工具（离屏截图、页面自检等）
 tools/launcher/launcher.py   单文件 exe 的启动器外壳
-docs/                        官网静态页（GitHub Pages 从这里发布）+ 设计、接口、开发日志
+docs/                        官网静态页（GitHub Pages 从这里发布，只放站点文件）
+design/                      设计、接口、开发日志（不参与站点发布）
 ```
 
 ## 已知限制
