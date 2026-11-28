@@ -6,6 +6,8 @@
 - **jar 跨平台**，Windows / Linux / macOS 装上 Java 17 及以上就能 `java -jar` 起
 - 浅色界面 + 绿主色（`#22C55E`），无边框窗口、侧栏毛玻璃、背景图居中铺满
 
+官网：<https://diamondender.github.io/Diamond-Minecraft-Launcher/>
+
 ## 长什么样
 
 <img src="screenshots/home.jpg" width="49%" align="top"> <img src="screenshots/download.jpg" width="49%" align="top">
@@ -82,7 +84,7 @@ src/main/java/com/mcnewx/    主代码
 src/main/resources/icons/    图标与背景图
 tools/                       开发期验证工具（离屏截图、页面自检等）
 tools/launcher/launcher.py   单文件 exe 的启动器外壳
-docs/                        设计、接口、开发日志
+docs/                        官网静态页（GitHub Pages 从这里发布）+ 设计、接口、开发日志
 ```
 
 ## 已知限制
