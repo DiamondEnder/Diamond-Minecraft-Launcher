@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载 · Diamond Minecraft Launcher</title>
+<meta name="description" content="Diamond Minecraft Launcher v1.0.0 下载：单文件 exe 9.2 MB、便携版 zip、跨平台 jar。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.png" alt="Diamond Minecraft Launcher">
+      <span class="brand-txt"><b>Diamond Minecraft Launcher</b><i>一个人的启动器 · v1.0.0</i></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a class="on" href="download.html">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="source.html">开源</a>
+      <a href="feedback.html">反馈</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher/releases/latest" target="_blank" rel="noopener">下载</a>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap">
+  <div class="page-head">
+    <div class="eyebrow">Download</div>
+    <h1>下载</h1>
+    <p class="lead">所有安装包都放在 GitHub Releases 上，不经过我的服务器，也不会挂第三方网盘。链接用 <code>releases/latest</code>，换版本不用改地址。</p>
+  </div>
+</div>
+
+<section style="padding-top:28px">
+  <div class="wrap">
+    <div class="dl-hero">
+      <h2>Diamond Minecraft Launcher</h2>
+      <span class="ver">v1.0.0 · Windows 10/11 64 位 · 2026-11-28</span>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher/releases/latest" target="_blank" rel="noopener">去 Releases 下载</a>
+        <a class="btn btn-ghost" href="source.html">源码在这</a>
+      </div>
+      <p class="fine">三个文件按需挑一个：Windows 直接下 exe；想连 Java 一起带走就下 zip；Linux / macOS 下 jar。</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>三个文件分别是什么</h2>
+      <p>体积是实测的字节数，不是估的。</p>
+    </div>
+    <div class="file-list">
+      <div class="file-card">
+        <div class="fc-name">Diamond-Minecraft-Launcher-1.0.0.exe</div>
+        <div class="fc-meta"><span>Windows x64</span><span>9.2 MB</span></div>
+        <div class="fc-desc">单文件，双击即用，不依赖你已装的 Java；缺运行时它会自己下。</div>
+      </div>
+      <div class="file-card">
+        <div class="fc-name">Diamond-Minecraft-Launcher-1.0.0-windows-x64.zip</div>
+        <div class="fc-meta"><span>Windows x64</span><span>55.5 MB</span></div>
+        <div class="fc-desc">便携版，里面已经带了裁剪过的 JRE 21，解压即用，完全离线也能启动。</div>
+      </div>
+      <div class="file-card">
+        <div class="fc-name">Diamond-Minecraft-Launcher-1.0.0.jar</div>
+        <div class="fc-meta"><span>Windows / Linux / macOS</span><span>1.30 MB</span></div>
+        <div class="fc-desc">需要本机 Java 17 及以上，命令行 <code>java -jar</code> 启动。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>三步装完</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>下载</b>点上面的按钮，在 Releases 页面挑 exe（或你需要的那个文件）。</div></div>
+      <div class="step"><div class="n">2</div><div><b>双击</b>exe 放在哪都行，第一次打开会自己处理 Java，什么都不用装。</div></div>
+      <div class="step"><div class="n">3</div><div><b>开玩</b>选实例 → 选版本 → 点启动。游戏资源在启动器里就能下。</div></div>
+    </div>
+    <details class="hash">
+      <summary>校验值（SHA-256）</summary>
+      <pre>exe  c2b5d730e97184c60f83ba98b309286e50f6bfd60a3f8d032a2960af02d4f77e
+zip  e7ed1d519f3c33c2c91ad187dd8a1ddd6c40adde8a7d5bd482763ebd6d760d3b
+jar  69a09ee96e43113edfb14bb499100958c36843f0c48999cd381187dd111de0bf</pre>
+    </details>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>下载前该知道的</h2>
+    </div>
+    <div class="note"><b>会弹「未知发布者」。</b>exe 没有代码签名，Windows SmartScreen 可能拦一下，选「更多信息 → 仍要运行」。签名证书一年几千块，这项目付不起。</div>
+    <div class="note"><b>首次启动可能要等一会儿。</b>单文件版不含 JRE，如果你的机器上没有 Java，它会去下一个约 45 MB 的运行时，快慢看你当时的网络。</div>
+    <div class="note"><b>不含游戏本体。</b>启动器只负责下载和启动，Minecraft 本体是启动器按官方清单装到你本地的，不打包在安装文件里。</div>
+    <div class="note"><b>数据在 exe 旁边。</b><code>launcher_data</code> 和 <code>.minecraft</code> 跟着程序目录走；程序本体解压在 <code>%LOCALAPPDATA%\DiamondMinecraftLauncher</code>。</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand"><img src="assets/logo.png" alt=""> Diamond Minecraft Launcher</div>
+    <div class="foot-links">
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="source.html">开源</a>
+      <a href="feedback.html">反馈</a>
+      <a href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot-legal">© 2026 DiamondEnder · 以 MIT 许可开源。第三方项目，与 Mojang Studios / Microsoft 无隶属关系；Minecraft 是 Mojang Studios 的商标。</div>
+  </div>
+</footer>
+
+</body>
+</html>

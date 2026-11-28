@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开源 · Diamond Minecraft Launcher</title>
+<meta name="description" content="Diamond Minecraft Launcher 以 MIT 许可开源，源码与 Releases 在同一个 GitHub 仓库。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.png" alt="Diamond Minecraft Launcher">
+      <span class="brand-txt"><b>Diamond Minecraft Launcher</b><i>一个人的启动器 · v1.0.0</i></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a class="on" href="source.html">开源</a>
+      <a href="feedback.html">反馈</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher/releases/latest" target="_blank" rel="noopener">下载</a>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap">
+  <div class="page-head">
+    <div class="eyebrow">Open Source</div>
+    <h1>开源</h1>
+    <p class="lead">MIT 许可。源码、README、Releases 都在同一个仓库里，没有私有服务端，也不需要注册账号才能看代码。</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher" target="_blank" rel="noopener">打开仓库</a>
+      <a class="btn btn-ghost" href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher/blob/main/LICENSE" target="_blank" rel="noopener">看许可证</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="cards">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 12h5M10 16h5"/></svg></div>
+        <h3>MIT 许可</h3>
+        <p>可以随意使用、修改、再分发，商用也行，保留版权声明就够了。不想再搞一套「禁止转卖」的条款，那对个人项目没意义。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="12" r="2.6"/><path d="M6 8.6v6.8M8.4 17.2 15.6 13M8.4 6.8 15.6 11"/></svg></div>
+        <h3>一份仓库装下全部</h3>
+        <p>代码、构建脚本、README、Release 附件、提交历史都在这一个仓库。没有第二个地址，也不会出现「源码在 A，下载在 B」。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l2.5 2.5L7 14M12.5 14h4"/></svg></div>
+        <h3>自己构建</h3>
+        <p>JDK 17 及以上即可（我用 JDK 21 编译，输出 Java 17 字节码）。<code>gradlew jar</code> 出 jar，<code>gradlew jpackageImage</code> 出带 JRE 的便携版。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>怎么跑起来</h2>
+      <p>三条命令，Windows 下把 <code>./gradlew</code> 换成 <code>gradlew.bat</code>。</p>
+    </div>
+    <div class="note" style="border-left-color:var(--green)">
+<pre style="font-family:'SFMono-Regular',Consolas,monospace;font-size:12.5px;line-height:1.95;overflow-x:auto">git clone https://github.com/DiamondEnder/Diamond-Minecraft-Launcher.git
+cd Diamond-Minecraft-Launcher
+
+./gradlew jar            # → build/libs/Diamond-Minecraft-Launcher-1.0.0.jar
+./gradlew jpackageImage  # → build/install/Diamond Minecraft Launcher/（自带裁剪 JRE）</pre>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>源码长什么样</h2>
+      <p>按功能分包，不按 MVC 硬切。</p>
+    </div>
+    <div class="wide-scroll">
+      <table class="file-table">
+        <thead><tr><th>路径</th><th>里面是什么</th></tr></thead>
+        <tbody>
+          <tr><td class="name">src/main/java/com/mcnewx/game/</td><td>版本清单、安装器、启动器、Modrinth 接口、镜像容灾</td></tr>
+          <tr><td class="name">src/main/java/com/mcnewx/auth/</td><td>离线账号与微软正版登录</td></tr>
+          <tr><td class="name">src/main/java/com/mcnewx/runtime/</td><td>Java 运行时探测与下载</td></tr>
+          <tr><td class="name">src/main/java/com/mcnewx/ui/</td><td>自绘控件、毛玻璃、无边框窗口</td></tr>
+          <tr><td class="name">src/main/java/com/mcnewx/util/</td><td>路径、图标、JSON、文本</td></tr>
+          <tr><td class="name">tools/launcher/launcher.py</td><td>单文件 exe 的启动器外壳（PyInstaller 入口）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>说点实话</h2>
+    </div>
+    <div class="note"><b>代码写得不算漂亮。</b>这是从零手写的桌面程序，有些地方是能跑就行。想读的话从 <code>MainWindow</code> 和几个 Panel 进去最顺。</div>
+    <div class="note"><b>PR 我欢迎，但不一定及时看。</b>Issue 优先，改动大的先在 Issue 里说一句，免得白写。</div>
+    <div class="note"><b>不接受「买个授权」这种合作。</b>MIT 已经允许商用，不用再向我买什么。</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand"><img src="assets/logo.png" alt=""> Diamond Minecraft Launcher</div>
+    <div class="foot-links">
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="source.html">开源</a>
+      <a href="feedback.html">反馈</a>
+      <a href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot-legal">© 2026 DiamondEnder · 以 MIT 许可开源。第三方项目，与 Mojang Studios / Microsoft 无隶属关系；Minecraft 是 Mojang Studios 的商标。</div>
+  </div>
+</footer>
+
+</body>
+</html>

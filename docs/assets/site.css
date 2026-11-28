@@ -1,0 +1,254 @@
+/* Diamond Minecraft Launcher · 官网站点样式
+   浅色 + 绿主色，和启动器本体同一套视觉。
+   一个人维护，所以只保留必要组件。 */
+
+:root{
+  --bg:#f6f7f9;
+  --surface:#ffffff;
+  --ink:#14181f;
+  --ink-2:#3d4855;
+  --muted:#6b7280;
+  --line:#e5e8ec;
+  --green:#16a34a;
+  --green-d:#15803d;
+  --green-soft:#eaf7f0;
+  --radius:12px;
+  --shadow:0 6px 24px rgba(18,28,40,.06);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background:var(--bg);color:var(--ink);
+  line-height:1.68;font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+code{
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-size:.9em;background:#f1f3f5;border-radius:5px;padding:1px 5px;color:var(--ink-2);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ── 顶部导航 ── */
+.nav{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:28px;height:28px;flex:none}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-txt b{font-size:14.5px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
+.brand-txt i{font-size:11px;font-style:normal;color:var(--muted);white-space:nowrap}
+.nav-links{display:none;gap:2px;margin-left:auto}
+.nav-links a{font-size:13.5px;color:var(--muted);padding:6px 12px;border-radius:8px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--ink);background:#f1f3f5}
+.nav-links a.on{color:var(--green-d);background:var(--green-soft);font-weight:600}
+.nav-cta{
+  margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;
+  background:var(--green);color:#fff;font-size:13px;font-weight:700;
+  padding:8px 14px;border-radius:8px;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--green-d)}
+@media(min-width:900px){
+  .nav-links{display:flex}
+  .nav-cta{margin-left:8px}
+}
+/* 窄屏：品牌+下载一行，导航折到第二行，避免手机上找不到其它页 */
+@media(max-width:899px){
+  .nav-in{height:auto;flex-wrap:wrap;row-gap:4px;padding-top:10px;padding-bottom:10px}
+  .nav-links{
+    display:flex;order:3;width:100%;margin-left:0;gap:0;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{font-size:12.5px;padding:4px 9px;flex:none}
+  .nav-cta{margin-left:auto}
+}
+
+/* ── 页头 ── */
+.page-head{padding:56px 0 8px}
+.eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:2.5px;
+  color:var(--muted);text-transform:uppercase;
+}
+.page-head h1{
+  font-size:clamp(28px,4.4vw,40px);font-weight:900;letter-spacing:-.6px;
+  line-height:1.24;margin-top:12px;
+}
+.page-head .lead{color:var(--muted);font-size:15.5px;margin-top:14px;max-width:58ch}
+
+/* ── Hero（首页）── */
+.hero{padding:52px 0 40px}
+.hero-grid{display:grid;gap:34px;align-items:center}
+.hero-grid > *{min-width:0}
+.hero-copy,.hero-shot{min-width:0}
+.hero-copy h1{font-size:clamp(30px,4.6vw,46px);font-weight:900;letter-spacing:-.8px;line-height:1.2}
+.hero-copy .eyebrow{margin-bottom:2px}
+.hero-copy .lead{color:var(--muted);font-size:16px;margin-top:16px;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;
+  font-size:14.5px;font-weight:700;padding:11px 22px;border-radius:9px;
+  transition:transform .12s,background .15s,border-color .15s,color .15s;
+}
+.btn:active{transform:scale(.975)}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-d)}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:#bfe6cd;color:var(--green-d)}
+.hero-shot{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px}
+.hero-shot img{border-radius:9px;width:100%}
+@media(min-width:980px){
+  .hero-grid{grid-template-columns:1.02fr 1.1fr;gap:46px}
+}
+
+/* ── 数字条 ── */
+.kpis{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;
+}
+.kpi{padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpi b{display:block;font-size:24px;font-weight:900;letter-spacing:-.4px}
+.kpi span{font-size:12.5px;color:var(--muted)}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}.kpi{border-bottom:none}}
+@media(max-width:759px){.kpi:nth-child(2n){border-right:none}.kpi:nth-last-child(-n+2){border-bottom:none}}
+
+/* ── 区块 ── */
+section{padding:52px 0}
+.sec-head{max-width:640px;margin-bottom:28px}
+.sec-head h2{font-size:26px;font-weight:900;letter-spacing:-.4px;line-height:1.3}
+.sec-head p{color:var(--muted);font-size:14.5px;margin-top:10px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+
+/* ── 特性卡 ── */
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 20px 18px;transition:box-shadow .16s,transform .16s,border-color .16s;
+}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:#d7e7dd}
+.card .ic{
+  width:34px;height:34px;border-radius:9px;background:var(--green-soft);
+  display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+}
+.card .ic svg{width:19px;height:19px;stroke:var(--green-d);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:15.5px;font-weight:800;margin-bottom:5px;letter-spacing:-.1px}
+.card p{font-size:13.5px;color:var(--muted);line-height:1.62}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
+
+/* ── 截图 ── */
+.shots{display:grid;gap:14px}
+.shot{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.shot figcaption{font-size:13px;color:var(--muted);padding:12px 16px;border-top:1px solid var(--line)}
+.shot figcaption b{color:var(--ink-2);font-weight:700}
+@media(min-width:900px){.shots{grid-template-columns:1fr 1fr;align-items:start}}
+
+/* ── 边界 / 提示条 ── */
+.note{
+  background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--green);
+  border-radius:10px;padding:16px 18px;font-size:13.5px;color:var(--ink-2);
+}
+.note b{color:var(--ink)}
+.note + .note{margin-top:10px}
+.plain-list{display:grid;gap:9px;margin-top:4px;font-size:14px;color:var(--ink-2)}
+.plain-list li{list-style:none;padding-left:22px;position:relative}
+.plain-list li::before{
+  content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;
+  border-radius:2px;background:var(--green);transform:rotate(45deg);
+}
+
+/* ── 下载表 ── */
+.dl-hero{
+  background:linear-gradient(180deg,#effaf3,#ffffff 70%);
+  border:1px solid #d9ecdf;border-radius:16px;padding:32px 24px;
+}
+.dl-hero h2{font-size:24px;font-weight:900;letter-spacing:-.3px}
+.dl-hero .ver{font-size:12.5px;color:var(--green-d);background:var(--green-soft);border:1px solid #cfeadd;border-radius:999px;display:inline-block;padding:3px 11px;margin-top:12px;font-weight:700}
+.dl-hero .cta-row{margin-top:20px}
+.dl-hero .fine{font-size:12.5px;color:var(--muted);margin-top:14px}
+/* ── 文件清单（替代窄屏会挤坏的表格）── */
+.file-list{display:grid;gap:10px}
+.file-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:15px 18px;display:grid;gap:7px}
+.fc-name{font-family:"SFMono-Regular",Consolas,monospace;font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}
+.fc-meta{display:flex;flex-wrap:wrap;gap:6px}
+.fc-meta span{font-size:12px;color:var(--muted);background:#f8fafb;border:1px solid var(--line);border-radius:6px;padding:1px 8px;white-space:nowrap}
+.fc-desc{font-size:13.5px;color:var(--ink-2);line-height:1.62}
+@media(min-width:820px){
+  .file-card{grid-template-columns:1fr auto;align-items:baseline;gap:6px 18px}
+  .fc-name{grid-column:1;grid-row:1}
+  .fc-meta{grid-column:2;grid-row:1;justify-content:flex-end}
+  .fc-desc{grid-column:1 / -1;grid-row:2}
+}
+
+table.file-table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:13.5px}
+.file-table th{
+  text-align:left;font-size:12px;font-weight:700;color:var(--muted);
+  background:#f8fafb;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.file-table td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.file-table tr:last-child td{border-bottom:none}
+.file-table td.name{font-family:"SFMono-Regular",Consolas,monospace;font-size:12.5px;color:var(--ink);word-break:normal;overflow-wrap:anywhere}
+.file-table td:nth-child(3){white-space:nowrap}
+.wide-scroll{overflow-x:auto;border-radius:var(--radius)}
+.steps{display:grid;gap:10px;margin-top:6px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--ink-2)}
+.step .n{flex:none;width:24px;height:24px;border-radius:7px;background:var(--green);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.step b{display:block;font-size:14px;color:var(--ink);font-weight:700}
+details.hash{margin-top:14px;font-size:13px;color:var(--muted)}
+details.hash summary{cursor:pointer;font-weight:600;color:var(--ink-2);padding:6px 0}
+details.hash pre{
+  margin-top:8px;background:#f8fafb;border:1px solid var(--line);border-radius:8px;
+  padding:12px 14px;font-size:12px;line-height:1.9;overflow-x:auto;color:var(--ink-2);
+  font-family:"SFMono-Regular",Consolas,monospace;
+}
+
+/* ── 更新日志 ── */
+.ver-block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px}
+.ver-block header{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ver-block header h2{font-size:20px;font-weight:900;letter-spacing:-.2px}
+.ver-block header time{font-size:12.5px;color:var(--muted)}
+.badge{font-size:11.5px;font-weight:800;color:#fff;background:var(--green);border-radius:6px;padding:2px 8px}
+.changelog-body{display:grid;gap:18px;margin-top:16px}
+.group h4{font-size:13px;font-weight:800;color:var(--green-d);letter-spacing:.3px;margin-bottom:6px}
+.group ul{display:grid;gap:5px;font-size:13.5px;color:var(--ink-2)}
+.group ul li{list-style:none;padding-left:16px;position:relative}
+.group ul li::before{content:"·";position:absolute;left:3px;color:var(--muted)}
+
+/* ── 结尾 CTA ── */
+.endnote{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:30px 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+}
+.endnote h3{font-size:19px;font-weight:900;letter-spacing:-.2px}
+.endnote p{font-size:13.5px;color:var(--muted);margin-top:4px}
+
+/* ── 页脚 ── */
+footer{border-top:1px solid var(--line);background:var(--surface);margin-top:36px;padding:28px 0 40px}
+.foot{display:grid;gap:12px;font-size:12.5px;color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.foot-links a{color:var(--ink-2)}
+.foot-links a:hover{color:var(--green-d)}
+.foot-brand{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:700;font-size:13.5px}
+.foot-brand img{width:18px;height:18px}
+.foot-legal{line-height:1.7}
+
+/* ── 通用小工具类 ── */
+.mt-0{margin-top:0}
+hr.sep{border:none;border-top:1px solid var(--line);margin:26px 0}
+
+@media(max-width:560px){
+  .brand-txt i{display:none}
+  .page-head{padding:38px 0 4px}
+  section{padding:40px 0}
+}

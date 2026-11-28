@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新日志 · Diamond Minecraft Launcher</title>
+<meta name="description" content="Diamond Minecraft Launcher 版本更新记录。v1.0.0 首个公开版本。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.png" alt="Diamond Minecraft Launcher">
+      <span class="brand-txt"><b>Diamond Minecraft Launcher</b><i>一个人的启动器 · v1.0.0</i></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a class="on" href="changelog.html">更新日志</a>
+      <a href="source.html">开源</a>
+      <a href="feedback.html">反馈</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher/releases/latest" target="_blank" rel="noopener">下载</a>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap">
+  <div class="page-head">
+    <div class="eyebrow">Changelog</div>
+    <h1>更新日志</h1>
+    <p class="lead">写完一版发一版，不预告没做出来的功能。历史版本都在 Releases 里。</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="ver-block">
+      <header>
+        <h2>v1.0.0</h2>
+        <span class="badge">首个公开版本</span>
+        <time>2026-11-28</time>
+      </header>
+      <div class="changelog-body">
+
+        <div class="group">
+          <h4>启动</h4>
+          <ul>
+            <li>单文件 exe，双击即用，不需要事先装 Java</li>
+            <li>先扫本机已有的 JRE（<code>JAVA_HOME</code>、<code>PATH</code>、常见安装目录、其他启动器自带的），找不到才下载 Adoptium 裁剪版 JRE 21，约 45 MB，走国内镜像</li>
+            <li>版本隔离：开启后每个实例的模组、存档、配置各走各的目录，切换实例时 <code>--gameDir</code> 与子进程工作目录保持一致</li>
+            <li>启动过程的状态、日志实时写到状态栏和 <code>launcher-output.log</code></li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h4>下载中心</h4>
+          <ul>
+            <li>游戏版本、模组、资源包、光影四类资源，数据来自 Modrinth 公开接口</li>
+            <li>项目用自己的图标、作者、下载量展示；没有 <code>icon.png</code> 的老项目用字母块兜底，不会渲染成一排空白方块</li>
+            <li>版本清单、依赖库、资源文件各自走镜像，单一来源不可用时自动降级</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h4>账号</h4>
+          <ul>
+            <li>离线多账号并存，每个账号一条记录，存在 <code>launcher_data\accounts.txt</code>，切换不用重登</li>
+            <li>微软正版登录走 <code>login.live.com</code> 的标准 MSA 流程，使用官方启动器公开的 client id，不需要自己注册 Azure 应用</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h4>工具箱（11 项）</h4>
+          <ul>
+            <li>Eind-DX 错误诊断 —— 扫 <code>latest.log</code>、<code>launcher-output.log</code>、<code>crash-reports</code>，给可读结论</li>
+            <li>查看上次诊断报告、查看启动日志、导出诊断包</li>
+            <li>备份 / 恢复设置、备份存档、整理资源包、打开 Mods 目录</li>
+            <li>图片尺寸压缩、文件哈希校验、文本编码转换</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h4>界面</h4>
+          <ul>
+            <li>默认 1000×700，最小 860×560，无边框窗口 + 36px 自绘标题栏</li>
+            <li>侧栏毛玻璃、背景图等比铺满、浅色配绿主色</li>
+            <li>浅色扁平控件全部自绘，不走系统默认外观</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h4>这一版还没做</h4>
+          <ul>
+            <li>exe 没有数字签名，Windows 会提示未知发布者</li>
+            <li>单文件 exe 不含 JRE，首次启动要下载运行时</li>
+            <li>下载中心只接了 Modrinth，没有接 CurseForge</li>
+            <li>微软登录只做了标准 MSA 端点，没有设备码登录的图形引导</li>
+            <li>没有整合包分类，自建下载源只留了接口位置</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <p style="margin-top:16px;font-size:13px;color:var(--muted)">逐条提交记录在 <a href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher/commits/main" target="_blank" rel="noopener" style="color:var(--green-d);font-weight:600">仓库的 commit 历史</a> 里。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand"><img src="assets/logo.png" alt=""> Diamond Minecraft Launcher</div>
+    <div class="foot-links">
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="source.html">开源</a>
+      <a href="feedback.html">反馈</a>
+      <a href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot-legal">© 2026 DiamondEnder · 以 MIT 许可开源。第三方项目，与 Mojang Studios / Microsoft 无隶属关系；Minecraft 是 Mojang Studios 的商标。</div>
+  </div>
+</footer>
+
+</body>
+</html>

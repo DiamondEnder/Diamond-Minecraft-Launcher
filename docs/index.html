@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamond Minecraft Launcher · 一个人的 Minecraft 启动器</title>
+<meta name="description" content="用 Java Swing 手写的 Minecraft 启动器。9.2 MB 单文件，双击即用；没装 Java 也能自己装上。MIT 开源。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.png" alt="Diamond Minecraft Launcher">
+      <span class="brand-txt"><b>Diamond Minecraft Launcher</b><i>一个人的启动器 · v1.0.0</i></span>
+    </a>
+    <nav class="nav-links">
+      <a class="on" href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="source.html">开源</a>
+      <a href="feedback.html">反馈</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher/releases/latest" target="_blank" rel="noopener">下载</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Diamond Minecraft Launcher</div>
+      <h1>一个人的<br>Minecraft 启动器</h1>
+      <p class="lead">用 Java Swing 手写的，不是套壳。一个 9.2 MB 的 exe，双击就能开；机器上没有 Java，它自己会下一个。</p>
+      <div class="chips">
+        <span class="chip">Windows x64</span>
+        <span class="chip">9.2 MB 单文件</span>
+        <span class="chip">MIT 开源</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher/releases/latest" target="_blank" rel="noopener">下载最新版</a>
+        <a class="btn btn-ghost" href="source.html">看源码</a>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <img src="assets/home.jpg" alt="Diamond Minecraft Launcher 首页界面">
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="kpis">
+    <div class="kpi"><b>9.2 MB</b><span>单文件 exe，双击即用</span></div>
+    <div class="kpi"><b>11 项</b><span>工具箱里的实用功能</span></div>
+    <div class="kpi"><b>4 类</b><span>游戏·模组·资源包·光影</span></div>
+    <div class="kpi"><b>0</b><span>收集的用户数据</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>能干什么</h2>
+      <p>都是实际做完的功能，不是规划。</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h5l-1 8 9-12h-5l1-8Z"/></svg></div>
+        <h3>没装 Java 也能开</h3>
+        <p>先扫一遍你机器上已有的 JRE（<code>JAVA_HOME</code>、<code>PATH</code>、常见安装目录、别的启动器自带的），找不到才下载裁剪过的 JRE 21，约 45 MB，走国内镜像。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 20h16"/></svg></div>
+        <h3>下载中心接 Modrinth</h3>
+        <p>游戏版本、模组、资源包、光影四类，数据直接来自 Modrinth 公开接口，不经过我的服务器。没有图标的老项目用字母块兜底，不会渲染成一排空白方块。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.4 2.9-5.2 6.5-5.2s6.5 1.8 6.5 5.2"/><path d="M18 8v6M15 11h6"/></svg></div>
+        <h3>离线多账号 + 微软正版</h3>
+        <p>每个账号一条记录，存在 <code>launcher_data\accounts.txt</code>，切换不用重登。正版走浏览器授权，用的是公开 client id，你不用自己去注册 Azure 应用。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 3 7v6c0 4.6 3.6 7.4 9 8 5.4-.6 9-3.4 9-8V7l-9-4Z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div>
+        <h3>Eind-DX 错误诊断</h3>
+        <p>启动崩了不该只丢一串英文。它扫 <code>latest.log</code>、<code>launcher-output.log</code>、<code>crash-reports</code>，告诉你大概是哪个模组、哪行配置的问题。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M2.5 9h19M8 20h8M12 17v3"/></svg></div>
+        <h3>界面是自绘的</h3>
+        <p>无边框窗口、36px 自绘标题栏、侧栏毛玻璃、背景图等比铺满。默认 1000×700，最小 860×560，拖拽缩放都跟着走。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h11l3 3h4v9H3V7Z"/><path d="M3 7V5h6v2"/></svg></div>
+        <h3>数据跟着 exe 走</h3>
+        <p><code>launcher_data</code> 和 <code>.minecraft</code> 都放在 exe 旁边，整个文件夹拷到 U 盘就能带走。写不进去才退回 <code>%APPDATA%</code>，不会往系统目录乱塞东西。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>长什么样</h2>
+      <p>下面两张是真机截图，不是渲染图。</p>
+    </div>
+    <div class="shots">
+      <figure class="shot">
+        <img src="assets/home.jpg" alt="首页">
+        <figcaption><b>首页</b>：左边账户，中间实例列表，右下启动按钮，底部状态栏实时给反馈。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/download.jpg" alt="下载中心">
+        <figcaption><b>下载中心</b>：项目自带图标、作者和下载量，选中就装到对应实例。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>它不做什么</h2>
+      <p>写清楚边界，比多写三个卖点有用。</p>
+    </div>
+    <div class="note"><b>不收集数据，没有广告，不开会员。</b>所有功能直接可用，账号信息只存在你自己的电脑里。</div>
+    <div class="note"><b>不含游戏本体，不送账号。</b>它只是个启动器，正版联机得你自己有正版。</div>
+    <div class="note"><b>exe 没有数字签名。</b>Windows 第一次会提示「未知发布者」，点「仍要运行」就行。这一步我没法省，签名要钱。</div>
+    <div class="note"><b>一个人的项目，更新不会快。</b>能跑的功能都在里面，剩下的坑我慢慢填。</div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="endnote">
+      <div>
+        <h3>装一个试试。</h3>
+        <p>GitHub 上搜 Diamond Minecraft Launcher，就这一个。</p>
+      </div>
+      <div class="cta-row" style="margin-top:0">
+        <a class="btn btn-primary" href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher/releases/latest" target="_blank" rel="noopener">下载 v1.0.0</a>
+        <a class="btn btn-ghost" href="download.html">看文件说明</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand"><img src="assets/logo.png" alt=""> Diamond Minecraft Launcher</div>
+    <div class="foot-links">
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="source.html">开源</a>
+      <a href="feedback.html">反馈</a>
+      <a href="https://github.com/DiamondEnder/Diamond-Minecraft-Launcher" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot-legal">© 2026 DiamondEnder · 以 MIT 许可开源。第三方项目，与 Mojang Studios / Microsoft 无隶属关系；Minecraft 是 Mojang Studios 的商标。</div>
+  </div>
+</footer>
+
+</body>
+</html>
