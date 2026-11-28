@@ -1,0 +1,40 @@
+# Gradle
+.gradle/
+build/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# 运行数据与本地环境
+.minecraft/
+launcher_data/
+server-data/
+_shots/
+
+# 发布包（放在 Releases，不进仓库）
+*.exe
+*.zip
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# 开发期临时产物
+out/
+tools/out/
+*.class
+*.log
+tools/_*.png
+tools/*_out.txt
+
+# 宣传与验证素材（体积大，不入库）
+宣传/
+验证截图/
+deploy/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,114 @@
+// ============================================================
+// Diamond Minecraft Launcher — Gradle 构建脚本（Groovy DSL）
+// ============================================================
+
+plugins {
+    id 'java'
+    id 'application'
+
+    // ------------------------------------------------------------
+    // 【预留】胖包插件（fat jar）：把全部依赖打进一个单 jar
+    //   需要时：取消下一行注释 → 执行 ./gradlew shadowJar
+    // ------------------------------------------------------------
+    // id 'com.github.johnrengelman.shadow' version '8.1.1'
+
+    // ------------------------------------------------------------
+    // 【预留】jpackage 打包带 JRE 的独立安装包
+    //   方案A：org.beryx 插件族（配合 jlink，适合模块化工程）
+    //   需要时：取消下面两行注释（版本可按需调整）
+    // ------------------------------------------------------------
+    // id 'org.beryx.jlink' version '2.26.0'
+    // id 'org.beryx.jpackage' version '2.26.0'
+}
+
+group = 'com.mcnewx'
+version = '1.0.0'
+
+// ---- Java 版本：17（主流高版本 MC 与启动器都用 17，兼容性好）----
+// 本机当前为 JDK 21，这里用 release=17 编译出 Java 17 兼容字节码，
+// 无需额外安装 JDK 17；如需严格工具链隔离，可改回下方 toolchain 写法。
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17   // 强制按 Java 17 API 编译，防止误用 18+ 的 API
+}
+
+// ---- 依赖仓库：官方 + 阿里云镜像（国内加速，避免拉取慢）----
+repositories {
+    mavenCentral()
+    maven { url = uri('https://maven.aliyun.com/repository/public') }
+    maven { url = uri('https://maven.aliyun.com/repository/central') }
+    maven { url = uri('https://maven.aliyun.com/repository/gradle-plugin') }
+}
+
+dependencies {
+    // TODO: 项目依赖在此补充（如日志库、JSON 库等）
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+// ---- Application 插件：主类入口 ----
+application {
+    mainClass = 'com.mcnewx.MainWindow'
+    // Windows 无边框窗口由代码内 setUndecorated(true) 控制；
+    // macOS 使用系统原生标题栏。
+    applicationDefaultJvmArgs = []
+}
+
+// jar 主清单：便于直接 java -jar / 供 jpackage 使用
+jar {
+    manifest {
+        attributes 'Main-Class': 'com.mcnewx.MainWindow'
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// ============================================================
+// 【预留】Shadow 胖包配置（启用上方 shadow 插件后生效）
+// ============================================================
+// tasks.named('shadowJar') {
+//     archiveBaseName = 'mcnewx'
+//     archiveClassifier = 'all'
+//     mergeServiceFiles()
+// }
+
+// ============================================================
+// jpackage 便携版（免安装，自带裁剪 JRE）——已实测可用
+//   用法：gradlew jpackageImage
+//   产物：build/install/"Diamond Minecraft Launcher"/（含 exe + runtime + app）
+//   注意：启动器本体零外部依赖，无需 shadow；后续引入第三方依赖时再启用
+//   shadow 插件（上方已预留位置）打胖包。
+// ============================================================
+tasks.register('jpackageImage') {
+    group = 'package'
+    description = '用 JDK 内置 jpackage 生成带 JRE 的便携应用镜像（免安装）'
+    dependsOn tasks.named('jar')
+    doLast {
+        def appName = 'Diamond Minecraft Launcher'
+        def mainJar = "${project.name}-${version}.jar"
+        def inputDir = "${layout.buildDirectory.get().asFile}/libs"
+        def icon = "${projectDir}/src/main/resources/icons/mcnewx.ico"
+        def dest = "${layout.buildDirectory.get().asFile}/install"
+        def jpackage = "${System.getProperty('java.home')}/bin/jpackage"
+        logger.lifecycle("jpackage -> ${jpackage}")
+        exec {
+            executable jpackage
+            args '--type', 'app-image',
+                 '--input', inputDir,
+                 '--main-jar', mainJar,
+                 '--main-class', 'com.mcnewx.MainWindow',
+                 '--name', appName,
+                 '--app-version', '1.0.0',
+                 '--vendor', 'Diamond Minecraft Launcher',
+                 '--icon', icon,
+                 '--dest', dest
+        }
+    }
+}
