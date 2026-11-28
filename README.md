@@ -6,6 +6,10 @@
 - **jar 跨平台**，Windows / Linux / macOS 装上 Java 17 及以上就能 `java -jar` 起
 - 浅色界面 + 绿主色（`#22C55E`），无边框窗口、侧栏毛玻璃、背景图居中铺满
 
+## 长什么样
+
+<img src="screenshots/home.jpg" width="49%" align="top"> <img src="screenshots/download.jpg" width="49%" align="top">
+
 ## 下载
 
 到 [Releases](../../releases/latest) 拿最新版，三个文件按需挑一个：
@@ -87,3 +91,7 @@ docs/                        设计、接口、开发日志
 - 单文件 exe 不含 JRE，首次启动要下载运行时，快慢取决于网速
 - 下载中心的搜索源只有 Modrinth，没有接 CurseForge
 - 微软登录只做了标准 MSA 端点，没有设备码登录的图形引导
+
+## 许可
+
+[MIT](LICENSE)。随意取用、修改、再分发，保留版权声明就行。
